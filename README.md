@@ -46,6 +46,24 @@ The Compose files reference persistent service data under `/opt/simon/data`, inc
 
 Those paths are intentionally not copied into this repository. Do not commit runtime data, model files, database files, secrets, or generated backups.
 
+## Quick Health Check
+
+Run the read-only host healthcheck anytime from the repository root:
+
+```bash
+./scripts/healthcheck.sh
+```
+
+The healthcheck shows hostname, uptime, disk usage, memory, Docker containers, NVIDIA GPU status, and listening ports.
+
+To verify Docker GPU access, run:
+
+```bash
+./scripts/gpu-test.sh
+```
+
+The GPU test runs `nvidia-smi` on the host, then runs `nvidia-smi` inside `nvidia/cuda:13.0.0-base-ubuntu24.04` using Docker GPU access.
+
 ## Operating Principles
 
 - Treat this repository as the source of truth for intended infrastructure configuration.
@@ -63,4 +81,4 @@ Those paths are intentionally not copied into this repository. Do not commit run
 - `docs/Security.md` records security posture and follow-up work.
 - `docs/Backups.md` defines backup scope and open decisions.
 - `docs/Troubleshooting.md` provides first-response checks.
-
+- `runbooks/Healthcheck.md` explains the Simon healthcheck and GPU test.
