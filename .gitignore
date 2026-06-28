@@ -1,0 +1,35 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+temp/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+
+# Runtime data and backups must stay out of Git
+data/
+backups/
+*.bak
+*.backup
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
