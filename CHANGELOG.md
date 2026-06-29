@@ -4,6 +4,8 @@ All notable infrastructure documentation and configuration changes for Simon sho
 
 ## Unreleased
 
+- Documented Sentinel v0.1 constitution, capabilities, guardrails, and roadmap as a future Simon operations assistant.
+- Prepared Uptime Kuma for Simon v1.2 with Compose configuration and planned monitoring documentation.
 - Added Simon v1.1 operational basics.
 - Added read-only healthcheck and GPU test scripts.
 - Added a healthcheck runbook and README quick health check instructions.

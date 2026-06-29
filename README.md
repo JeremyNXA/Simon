@@ -24,6 +24,7 @@ Simon currently runs its core services with Docker and Docker Compose.
 | Portainer | Docker management UI | `compose/portainer/docker-compose.yml` | `9000`, `9443` |
 | Ollama | Local LLM runtime with GPU support | `compose/ollama/docker-compose.yml` | `11434` |
 | Open WebUI | Browser UI for interacting with Ollama | `compose/open-webui/docker-compose.yml` | `3000` -> container `8080` |
+| Uptime Kuma | Simon v1.2 service uptime monitoring | `compose/uptime-kuma/docker-compose.yml` | `3001` |
 
 ## Repository Layout
 
@@ -43,6 +44,7 @@ The Compose files reference persistent service data under `/opt/simon/data`, inc
 
 - `/opt/simon/data/ollama`
 - `/opt/simon/data/open-webui`
+- `/opt/simon/data/uptime-kuma`
 
 Those paths are intentionally not copied into this repository. Do not commit runtime data, model files, database files, secrets, or generated backups.
 
@@ -72,13 +74,24 @@ The GPU test runs `nvidia-smi` on the host, then runs `nvidia-smi` inside `nvidi
 - Avoid stopping, restarting, or modifying running services as part of documentation-only work.
 - Document manual operational changes in `CHANGELOG.md` or `notes/`.
 
+## Sentinel
+
+Sentinel is the planned Simon operations assistant. It starts in Observer Mode, follows the motto "Know before you act.", and is governed by documented guardrails before any automation is introduced.
+
+Sentinel v0.1 is documentation-only. Future phases will add read-only health reporting, local status APIs, Open WebUI tool integration, baseline collection, Uptime Kuma awareness, IoT behavior summaries, and eventually a Simon operations assistant.
+
 ## Documentation
 
 - `docs/Architecture.md` describes the high-level system layout.
 - `docs/Hardware.md` records host hardware.
 - `docs/Network.md` records exposed ports and network assumptions.
 - `docs/Services.md` documents currently deployed services.
+- `docs/UptimeKuma.md` documents the planned Simon v1.2 Uptime Kuma monitoring checks.
 - `docs/Security.md` records security posture and follow-up work.
 - `docs/Backups.md` defines backup scope and open decisions.
 - `docs/Troubleshooting.md` provides first-response checks.
+- `docs/Engineering/Sentinel-Constitution.md` defines Sentinel's authority model and operating philosophy.
+- `docs/Engineering/Sentinel-Capabilities.md` maps Sentinel's planned awareness areas.
+- `docs/Engineering/Sentinel-Guardrails.md` records Sentinel's safety, privacy, and approval boundaries.
+- `docs/Engineering/Sentinel-Roadmap.md` tracks Sentinel's phased path toward a Simon operations assistant.
 - `runbooks/Healthcheck.md` explains the Simon healthcheck and GPU test.
